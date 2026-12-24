@@ -25,7 +25,7 @@ jobs:
       - uses: actions/configure-pages@v6
       - name: Configure the API endpoint
         env:
-          API_URL: ${{ vars.API_URL }}
+          API_URL: https://brawl-stars-dota-67.online/auction/
         run: |
           node --input-type=module <<'NODE'
           import { writeFileSync } from 'node:fs';
