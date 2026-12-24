@@ -71,7 +71,7 @@ button { color: inherit; }
   position: absolute;
   z-index: -1;
   inset: 0 0 0 32%;
-  background: linear-gradient(90deg, #1b1819, transparent 33%), url('/assets/hero.png') center 48% / cover no-repeat;
+  background: linear-gradient(90deg, #1b1819, transparent 33%), url('./assets/hero.png') center 48% / cover no-repeat;
 }
 .hero-content { padding: 33px 42px 36px; }
 .hero-tag {
@@ -146,7 +146,7 @@ button { color: inherit; }
 .lot-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .lot { display: flex; flex-direction: column; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
 .lot-image { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); place-items: center; aspect-ratio: 1.93; overflow: hidden; background: #161718; border-bottom: 1px solid #29292b; }
-.product-image { aspect-ratio: 1; background-image: url('/assets/components.png'); background-size: 300% 200%; background-repeat: no-repeat; }
+.product-image { aspect-ratio: 1; background-image: url('./assets/components.png'); background-size: 300% 200%; background-repeat: no-repeat; }
 .lot-image .product-image { width: min(55%, 211px); }
 .product-0 { background-position: 0 0; }
 .product-1 { background-position: 50% 0; }
@@ -253,7 +253,7 @@ button { color: inherit; }
   .main-nav .icon { width: 14px; height: 14px; }
   .help-button { padding-inline: 5px; }
   .hero { margin-top: 14px; border-radius: 14px; }
-  .hero-image { inset: 0 0 13% 15%; background-image: linear-gradient(90deg, #1b1819, #1b181949 70%), linear-gradient(0deg, #1b1819, transparent 54%), url('/assets/hero.png'); background-position: center, center, 36% 34%; }
+  .hero-image { inset: 0 0 13% 15%; background-image: linear-gradient(90deg, #1b1819, #1b181949 70%), linear-gradient(0deg, #1b1819, transparent 54%), url('./assets/hero.png'); background-position: center, center, 36% 34%; }
   .hero-content { padding: 24px 17px; }
   .hero h1 { font-size: clamp(43px, 9.8vw, 57px); }
   .hero p { font-size: 14px; max-width: 264px; margin-top: 12px; }

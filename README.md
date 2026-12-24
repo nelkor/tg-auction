@@ -16,10 +16,16 @@ npm start
 ## Подключение Telegram
 
 1. Создайте бота через [BotFather](https://t.me/BotFather).
-2. Скопируйте `.env.example` в `.env` и укажите `BOT_TOKEN` и `APP_URL`. В `APP_URL` задайте публичный HTTPS-адрес в корне домена или поддомена, например `https://auction.example.org`. Направьте HTTPS-трафик на порт приложения через обратный прокси или туннель.
+2. Скопируйте `.env.example` в `.env` и укажите `BOT_TOKEN`. Если витрину отдаёт сам сервер, задайте `APP_URL` с его публичным HTTPS-адресом, например `https://auction.example.org/`. Для витрины на Pages используйте настройки из следующего раздела. Направьте HTTPS-трафик на порт приложения через обратный прокси или туннель.
 3. Запустите приложение, откройте личный чат с ботом и отправьте `/start`. Кнопка «Открыть витрину» запустит мини-приложение. Кнопка «Отчёт в Telegram» в разделе «Мои ставки» отправит тот же отчёт, что и `/bids`.
 
 На один токен запускайте один экземпляр приложения с long polling. Подпись данных пользователя проверяется на сервере по правилам [Telegram Mini Apps](https://core.telegram.org/bots/webapps#validating-data-received-via-the-mini-app).
+
+## Публикация на GitHub Pages
+
+В настройках репозитория выберите **Settings → Pages → Source → GitHub Actions**. Workflow **Pages** публикует каталог `public/` при отправке изменений в `main` и по ручному запуску. Адрес витрины — `https://nelkor.github.io/tg-auction/`.
+
+Чтобы подключить каталог и ставки, задайте в **Settings → Secrets and variables → Actions → Variables** переменную `API_URL` с публичным HTTPS-адресом сервера, например `https://auction.example.org`, и запустите workflow. На сервере `APP_URL` должен указывать на витрину Pages. При запуске из Docker-образа этот адрес уже задан.
 
 ## Запуск в Docker
 

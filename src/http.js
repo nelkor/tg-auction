@@ -5,6 +5,7 @@ import { BidError } from './store.js';
 const assets = {
   '/': ['index.html', 'text/html; charset=utf-8'],
   '/app.js': ['app.js', 'text/javascript; charset=utf-8'],
+  '/config.js': ['config.js', 'text/javascript; charset=utf-8'],
   '/style.css': ['style.css', 'text/css; charset=utf-8'],
   '/assets/hero.png': ['assets/hero.png', 'image/png'],
   '/assets/components.png': ['assets/components.png', 'image/png'],
@@ -60,7 +61,7 @@ function bidInput(body) {
   return body;
 }
 
-export function createHttpServer({ store, authenticate, bot }) {
+export function createHttpServer({ store, authenticate, bot, appOrigin }) {
   const staticFiles = new Map(Object.entries(assets).map(([url, [file, type]]) => [
     url, { type, data: readFileSync(new URL(`../public/${file}`, import.meta.url)) },
   ]));
@@ -74,6 +75,19 @@ export function createHttpServer({ store, authenticate, bot }) {
     ].join('; '));
 
     const path = request.url.split('?')[0];
+    if (appOrigin && path.startsWith('/api/')) {
+      response.setHeader('Vary', 'Origin');
+      if (request.headers.origin === appOrigin) {
+        response.setHeader('Access-Control-Allow-Origin', appOrigin);
+        if (request.method === 'OPTIONS') {
+          response.writeHead(204, {
+            'Access-Control-Allow-Methods': 'GET, POST',
+            'Access-Control-Allow-Headers': 'Authorization, Content-Type',
+          });
+          return response.end();
+        }
+      }
+    }
     const route = `${request.method} ${path}`;
     try {
       if (route === 'GET /healthz') return json(response, 200, { ok: true });

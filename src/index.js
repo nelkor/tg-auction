@@ -5,18 +5,20 @@ import { createTelegramAuth } from './telegram-auth.js';
 
 const token = process.env.BOT_TOKEN?.trim();
 const appUrl = process.env.APP_URL?.trim();
-if (Boolean(token) !== Boolean(appUrl)) throw new Error('Задайте BOT_TOKEN и APP_URL одновременно.');
+if (token && !appUrl) throw new Error('Задайте APP_URL для Telegram-бота.');
+let appOrigin;
 if (appUrl) {
   const url = new URL(appUrl);
-  if (url.protocol !== 'https:' || url.href !== `${url.origin}/`) {
-    throw new Error('APP_URL должен быть публичным HTTPS-адресом витрины без пути и параметров.');
+  if (url.protocol !== 'https:' || url.href !== `${url.origin}${url.pathname}`) {
+    throw new Error('APP_URL должен быть публичным HTTPS-адресом витрины без учётных данных, параметров и фрагмента.');
   }
+  appOrigin = url.origin;
 }
 
 const store = openStore(process.env.DATABASE_PATH || 'data/auction.sqlite');
 const bot = token ? createBot(token, appUrl, store) : undefined;
 const authenticate = token ? createTelegramAuth(token) : undefined;
-const server = createHttpServer({ store, authenticate, bot });
+const server = createHttpServer({ store, authenticate, bot, appOrigin });
 const port = Number(process.env.PORT || 3000);
 const notificationSignal = new AbortController();
 

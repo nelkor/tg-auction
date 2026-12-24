@@ -1,3 +1,5 @@
+import { apiOrigin } from './config.js';
+
 const $ = (selector) => document.querySelector(selector);
 const telegram = window.Telegram?.WebApp;
 const initData = telegram?.initData;
@@ -58,11 +60,12 @@ function closingLabel(endsAt) {
 }
 
 async function request(path, options = {}) {
+  if (!apiOrigin) return { error: 'Адрес сервера аукциона не настроен.' };
   try {
     const headers = {};
     if (initData && path !== '/api/lots') headers.Authorization = `tma ${initData}`;
     if (options.body) headers['Content-Type'] = 'application/json';
-    const response = await fetch(path, { ...options, headers });
+    const response = await fetch(new URL(path, apiOrigin), { ...options, headers });
     if (!response.headers.get('content-type')?.startsWith('application/json')) throw new Error();
     const data = await response.json();
     if (response.ok) return data;
