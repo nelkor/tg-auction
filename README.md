@@ -25,7 +25,7 @@ npm start
 
 В настройках репозитория выберите **Settings → Pages → Source → GitHub Actions**. Workflow **Pages** публикует каталог `public/` при отправке изменений в `main` и по ручному запуску. Адрес витрины — `https://nelkor.github.io/tg-auction/`.
 
-Чтобы подключить каталог и ставки, задайте в **Settings → Secrets and variables → Actions → Variables** переменную `API_URL` с публичным HTTPS-адресом сервера, например `https://auction.example.org`, и запустите workflow. На сервере `APP_URL` должен указывать на витрину Pages. При запуске из Docker-образа этот адрес уже задан.
+Чтобы подключить каталог и ставки, укажите публичный HTTPS-адрес сервера в `API_URL` в файле `.github/workflows/pages.yml`. Можно указать адрес с префиксом пути, например `https://example.org/auction/`. В этом случае витрина обращается к `/auction/api/lots`, а обратный прокси передаёт запрос приложению как `/api/lots`. На сервере `APP_URL` должен указывать на витрину Pages. При запуске из Docker-образа этот адрес уже задан.
 
 ## Запуск в Docker
 

@@ -32,10 +32,11 @@ jobs:
 
           const value = process.env.API_URL.trim();
           const url = value ? URL.parse(value) : null;
-          if (value && (!url || url.protocol !== 'https:' || url.href !== `${url.origin}/`)) {
-            throw new Error('API_URL must be an HTTPS origin, for example https://auction.example.org');
+          if (value && (!url || url.protocol !== 'https:' || url.href !== `${url.origin}${url.pathname}`)) {
+            throw new Error('API_URL must be an HTTPS URL without credentials, query or fragment, for example https://example.org/auction/');
           }
-          writeFileSync('public/config.js', `export const apiOrigin = ${JSON.stringify(url?.origin ?? null)};\n`);
+          if (url && !url.pathname.endsWith('/')) url.pathname += '/';
+          writeFileSync('public/config.js', `export const apiBaseUrl = ${JSON.stringify(url?.href ?? null)};\n`);
           NODE
       - uses: actions/upload-pages-artifact@v5
         with:

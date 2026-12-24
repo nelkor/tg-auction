@@ -1,1 +1,1 @@
-export const apiOrigin = window.location.origin;
+export const apiBaseUrl = `${window.location.origin}/`;

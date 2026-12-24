@@ -1,4 +1,4 @@
-import { apiOrigin } from './config.js';
+import { apiBaseUrl } from './config.js';
 
 const $ = (selector) => document.querySelector(selector);
 const telegram = window.Telegram?.WebApp;
@@ -60,12 +60,12 @@ function closingLabel(endsAt) {
 }
 
 async function request(path, options = {}) {
-  if (!apiOrigin) return { error: 'Адрес сервера аукциона не настроен.' };
+  if (!apiBaseUrl) return { error: 'Адрес сервера аукциона не настроен.' };
   try {
     const headers = {};
-    if (initData && path !== '/api/lots') headers.Authorization = `tma ${initData}`;
+    if (initData && path !== 'api/lots') headers.Authorization = `tma ${initData}`;
     if (options.body) headers['Content-Type'] = 'application/json';
-    const response = await fetch(new URL(path, apiOrigin), { ...options, headers });
+    const response = await fetch(new URL(path, apiBaseUrl), { ...options, headers });
     if (!response.headers.get('content-type')?.startsWith('application/json')) throw new Error();
     const data = await response.json();
     if (response.ok) return data;
@@ -213,7 +213,7 @@ function renderBids() {
 }
 
 async function loadLots() {
-  const data = await request('/api/lots');
+  const data = await request('api/lots');
   if (!data.error) return applyLots(data);
   if (!lotsUpdated) statusBox(catalogStatus, data.error, loadLots);
 }
@@ -224,7 +224,7 @@ async function loadBids(showLoading = false) {
     return;
   }
   if (showLoading && !bidsUpdated) statusBox(bidsStatus, 'Загружаем ваши ставки…');
-  const data = await request('/api/bids');
+  const data = await request('api/bids');
   if (!data.error) return applyBids(data);
   if (showLoading || !bidsUpdated) {
     statusBox(bidsStatus, data.error, data.status === 401 ? undefined : () => loadBids(true));
@@ -277,7 +277,7 @@ form.addEventListener('submit', async (event) => {
   submitBid.disabled = true;
   amountField.readOnly = true;
   feedback('#bid-feedback', '');
-  const data = await request('/api/bids', { method: 'POST', body: JSON.stringify(pendingBid) });
+  const data = await request('api/bids', { method: 'POST', body: JSON.stringify(pendingBid) });
   submitting = false;
   amountField.readOnly = false;
   updateBidQuote();
@@ -316,7 +316,7 @@ function switchView() {
 reportButton.addEventListener('click', async () => {
   reportButton.disabled = true;
   feedback('#report-status', '');
-  const data = await request('/api/report', { method: 'POST' });
+  const data = await request('api/report', { method: 'POST' });
   feedback('#report-status', data.error || 'Отчёт отправлен в чат с ботом.', !data.error);
   reportButton.disabled = false;
 });
