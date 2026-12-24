@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111112">
+  <title>Кремний — аукцион комплектующих для ПК</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="https://telegram.org/js/telegram-web-app.js?65" defer></script>
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icon-library" aria-hidden="true">
+    <symbol id="chip" viewBox="0 0 24 24"><rect x="5" y="5" width="14" height="14" rx="3"/><rect x="9" y="9" width="6" height="6" rx="1"/><path d="M9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
+    <symbol id="list" viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6m-6 4h6m-6 4h4"/></symbol>
+    <symbol id="help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 4 2c-1 .7-1.5 1.2-1.5 2m0 3h.01"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 4v15m-6-6 6 6 6-6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="up-right" viewBox="0 0 24 24"><path d="M6 18 18 6M8 6h10v10"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="gavel" viewBox="0 0 24 24"><path d="m13.5 5.5 5 5m-9-1 5 5m-6.4-3.6 6.8-6.8a1.5 1.5 0 0 1 2.1 0l3 3a1.5 1.5 0 0 1 0 2.1l-6.8 6.8a1.5 1.5 0 0 1-2.1 0l-3-3a1.5 1.5 0 0 1 0-2.1ZM9 15l-5 5m10.5 0h6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+    <symbol id="send" viewBox="0 0 24 24"><path d="m21 4-6 16-4-7-7-4 17-5ZM11 13l10-9"/></symbol>
+  </svg>
+
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a class="brand" href="#" aria-label="Кремний, на главную">
+        <span class="brand-mark"><svg class="icon"><use href="#chip"/></svg></span>
+        <span>КРЕМНИЙ<span class="brand-dot">.</span></span>
+      </a>
+      <nav class="main-nav" aria-label="Разделы аукциона">
+        <a href="#" id="nav-catalog" aria-current="page"><svg class="icon"><use href="#grid"/></svg>Витрина</a>
+        <a href="#my-bids" id="nav-bids"><svg class="icon"><use href="#list"/></svg>Мои ставки</a>
+      </nav>
+      <button class="help-button" type="button" data-rules aria-label="Как это работает">
+        <svg class="icon"><use href="#help"/></svg><span>Как это работает</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="catalog-view">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-image" aria-hidden="true"></div>
+        <div class="hero-content">
+          <div class="hero-tag"><span></span> ДЕМО-АУКЦИОН</div>
+          <h1 id="hero-title">Железо<br><em>на ставках.</em></h1>
+          <p>Комплектующие для твоей сборки. Выбирай лот, делай ставку и забирай лидерство.</p>
+          <a class="button primary" href="#lots">Смотреть лоты <svg class="icon"><use href="#down"/></svg></a>
+        </div>
+      </section>
+
+      <section class="catalog" aria-labelledby="lot-title" id="lots">
+        <div class="section-head">
+          <div class="section-title"><h2 id="lot-title">Лоты аукциона</h2><span class="total" id="lot-count" hidden></span></div>
+          <label class="sort" for="sort-order">
+            <span class="sr-only">Сортировка лотов</span>
+            <select id="sort-order">
+              <option value="time">По завершению</option>
+              <option value="low">Сначала дешевле</option>
+              <option value="high">Сначала дороже</option>
+              <option value="popular">По числу ставок</option>
+            </select>
+            <svg class="icon" aria-hidden="true"><use href="#chevron"/></svg>
+          </label>
+        </div>
+        <div class="filters" id="filters" role="group" aria-label="Категории"></div>
+        <div id="catalog-status" class="status" role="status">Загружаем лоты…</div>
+        <div class="lot-grid" id="lot-grid"></div>
+      </section>
+    </div>
+
+    <section id="my-bids" class="my-bids" aria-labelledby="bids-title" hidden>
+      <div class="section-head bids-head">
+        <h1 id="bids-title">Мои ставки</h1>
+        <button type="button" class="button secondary" id="send-report" hidden>
+          <svg class="icon"><use href="#send"/></svg> Отчёт в Telegram
+        </button>
+      </div>
+      <dl class="wallet" id="wallet" aria-label="Баланс" hidden>
+        <div><dt>Доступно</dt><dd id="wallet-available"></dd></div>
+        <div><dt>В резерве</dt><dd id="wallet-reserved"></dd></div>
+        <div><dt>Потрачено</dt><dd id="wallet-spent"></dd></div>
+      </dl>
+      <p class="feedback" id="report-status" role="status" hidden></p>
+      <div id="bids-status" class="status" role="status"></div>
+      <div class="bid-list" id="bid-list"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>Кремний · Демо-аукцион комплектующих</span>
+      <button type="button" data-rules>Правила аукциона <svg class="icon"><use href="#up-right"/></svg></button>
+    </div>
+  </footer>
+
+  <dialog class="dialog" id="rules-dialog" aria-labelledby="rules-title">
+    <button type="button" class="close-button" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
+    <h2 id="rules-title">Правила аукциона</h2>
+    <ol class="rules">
+      <li>Откройте витрину в Telegram и выберите лот. Стартовый баланс каждого участника — 1 000 000 ₽.</li>
+      <li>Сделайте ставку в пределах доступных средств, не ниже стартовой цены или текущей ставки. При равной сумме лидирует тот, кто поставил её первым.</li>
+      <li>Сумма лидирующей ставки резервируется. Если ставку перебьют, резерв освобождается. Если вы выиграете лот, сумма спишется с баланса.</li>
+    </ol>
+    <p>Если вашу ставку перебьют, бот пришлёт сообщение. Команда <code>/bids</code> покажет ваши ставки.</p>
+  </dialog>
+
+  <dialog class="dialog" id="bid-dialog" aria-labelledby="bid-title">
+    <button type="button" class="close-button" aria-label="Закрыть"><svg class="icon"><use href="#close"/></svg></button>
+    <p class="eyebrow" id="bid-category"></p>
+    <h2 id="bid-title"></h2>
+    <p id="bid-minimum"></p>
+    <p id="bid-funds" hidden></p>
+    <p id="bid-telegram" hidden>Чтобы сделать ставку, откройте витрину из чата с ботом в Telegram.</p>
+    <form id="bid-form">
+      <label for="bid-amount">Ваша ставка</label>
+      <div class="amount-input"><input required type="number" inputmode="numeric" step="1" max="1000000000" id="bid-amount" aria-describedby="bid-minimum bid-funds"><span>₽</span></div>
+      <button class="button primary" type="submit" id="submit-bid">Подтвердить ставку <svg class="icon"><use href="#up-right"/></svg></button>
+    </form>
+    <div class="feedback" id="bid-feedback" role="status" hidden></div>
+    <a class="button secondary" id="bid-history-link" href="#my-bids" hidden>Посмотреть мои ставки</a>
+  </dialog>
+
+  <template id="lot-template">
+    <article class="lot">
+      <div class="lot-image">
+        <div class="product-image" aria-hidden="true"></div>
+        <span class="lot-timer"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><span class="remaining"></span></span>
+      </div>
+      <div class="lot-content">
+        <p class="eyebrow"></p>
+        <h3></h3>
+        <p class="specs"></p>
+        <div class="lot-stats">
+          <div><p class="price-label"></p><p class="price"></p></div>
+          <span class="bid-count"><svg class="icon" aria-hidden="true"><use href="#gavel"/></svg><span></span></span>
+        </div>
+        <button class="button bid-button" type="button">Сделать ставку <svg class="icon" aria-hidden="true"><use href="#up-right"/></svg></button>
+      </div>
+    </article>
+  </template>
+
+  <template id="bid-template">
+    <article class="bid-row">
+      <div class="bid-thumb product-image" aria-hidden="true"></div>
+      <div class="bid-lot"><p class="eyebrow"></p><h2></h2><p class="specs"></p></div>
+      <div class="bid-value"><p class="price-label">Ваша ставка</p><p class="price"></p></div>
+      <div class="bid-result"><span class="bid-status"></span><p class="specs"></p></div>
+    </article>
+  </template>
+</body>
+</html>
